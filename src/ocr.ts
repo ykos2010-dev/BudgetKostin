@@ -19,7 +19,7 @@ let progressCallback: ((info: OcrProgress) => void) | null = null;
 
 async function getOcrWorker(): Promise<Worker> {
   if (!cachedWorkerPromise) {
-    cachedWorkerPromise = createWorker(['ukr', 'eng'], 1, {
+    cachedWorkerPromise = createWorker(['ukr', 'eng', 'deu'], 1, {
       logger: (msg) => {
         if (!progressCallback) return;
         const pct = Math.max(0, Math.min(100, Math.round((msg.progress || 0) * 100)));
